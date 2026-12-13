@@ -277,6 +277,7 @@ export function Oshi() {
     setCount(n)
     if (n < oshi.length) {
       unlockAchievement({
+        heading: '召唤成功', // not a 称号: only the full set counts toward 称号 x/8
         title: `召唤：${o.name}`,
         description: o.brand,
         icon: trophyIcon('heart'),

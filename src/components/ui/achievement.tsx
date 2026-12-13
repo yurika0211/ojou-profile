@@ -226,7 +226,7 @@ export function AchievementHost({ position = 'top-right', max = 3, duration = 45
       )}
     >
       {items.map((item) => (
-        <Banner key={item.id} item={item} side={side} duration={duration} sfxText={sfxText} heading={heading} />
+        <Banner key={item.id} item={item} side={side} duration={duration} sfxText={sfxText} heading={item.heading ?? heading} />
       ))}
     </div>,
     document.body,

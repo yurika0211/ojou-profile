@@ -221,7 +221,9 @@ export function GachaCard({
       return
     }
     if (prefersReducedMotion()) {
+      // no reveal to wait for: it has landed already
       flip.snap({ f: 180 })
+      landedCb.current?.(rarity)
       return
     }
 

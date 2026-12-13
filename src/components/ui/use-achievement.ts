@@ -12,6 +12,8 @@ export type Achievement = {
   next?: { value: number; max: number; label?: string }
   /** Override the host's auto-dismiss time (ms). */
   duration?: number
+  /** Override the host's small header line (e.g. for a progress step that is not a real unlock). */
+  heading?: string
   /** Override the host's lettering. `false` = none. */
   sfx?: string | false
 }
