@@ -1,0 +1,451 @@
+/* ═══════════ お嬢様 theme ═══════════
+   A custom data-theme for sasuga/ui: ribbon red, blush pink, antique gold, wine ink.
+   Loaded after sasuga.css; :root[data-theme] outranks the [data-style] defaults. */
+
+:root[data-theme='ojou'] {
+  --color-ink: #5b1f35; /* wine ink: outlines + text */
+  --color-paper: #fffafb;
+  --color-canvas: #fff0f4;
+  --color-line: #f1cdd8;
+  --color-mute: #96606f;
+  --color-accent: #d92c4b; /* ribbon red */
+  --color-accent-soft: #ffc6d4; /* blush */
+  --color-pop: #b8862b; /* antique gold: SSR, sparkles */
+
+  --font-display: 'Playfair Display', 'Noto Serif SC', 'Songti SC', 'STSong', 'SimSun', serif;
+  /* the kit's stamp font (Dela Gothic One) has no simplified Chinese; use the serif instead */
+  --font-jp: 'Noto Serif SC', 'Songti SC', 'STSong', serif;
+  --font-sans: 'Noto Sans SC', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', system-ui, sans-serif;
+  --font-serif: 'Noto Serif SC', 'Songti SC', 'STSong', 'SimSun', serif;
+  --font-script: 'Playfair Display', 'Noto Serif SC', 'Songti SC', serif;
+  --ui-font-weight: 700;
+}
+
+/* ── page surface: pink, polka dots, a soft glow at the top ── */
+.ojou-page {
+  background-color: var(--color-canvas);
+  background-image:
+    radial-gradient(120% 60% at 50% -10%, color-mix(in srgb, var(--color-accent-soft) 70%, transparent), transparent 70%),
+    radial-gradient(circle at 1px 1px, color-mix(in srgb, var(--color-accent) 16%, transparent) 1.4px, transparent 1.6px);
+  background-size:
+    100% 100%,
+    22px 22px;
+  background-attachment: fixed, scroll;
+}
+
+/* italic serif for Latin flourishes ("About me", "Mowwaa") */
+.ojou-script {
+  font-family: var(--font-script);
+  font-style: italic;
+  font-weight: 900;
+}
+
+/* the little unicode ornaments around section names, as in the original profile card */
+.ojou-deco {
+  font-family: var(--font-sans);
+  font-weight: 500;
+  color: var(--color-mute);
+  letter-spacing: 0.08em;
+  white-space: nowrap;
+}
+
+/* lace trim: a row of scallops in the paper colour with a dotted stitch line */
+.ojou-lace {
+  height: 18px;
+  background:
+    radial-gradient(circle at 12px 0, var(--color-paper) 10px, transparent 10.5px) repeat-x 0 0 / 24px 18px,
+    radial-gradient(circle at 12px 0, var(--color-line) 12px, transparent 12.5px) repeat-x 0 0 / 24px 18px;
+}
+.ojou-lace-top {
+  height: 18px;
+  background:
+    radial-gradient(circle at 12px 18px, var(--color-paper) 10px, transparent 10.5px) repeat-x 0 0 / 24px 18px,
+    radial-gradient(circle at 12px 18px, var(--color-line) 12px, transparent 12.5px) repeat-x 0 0 / 24px 18px;
+}
+.ojou-stitch {
+  border-top: 2px dashed color-mix(in srgb, var(--color-accent) 35%, transparent);
+}
+
+/* a gentle sway for the bows */
+@keyframes ojou-sway {
+  0%,
+  100% {
+    rotate: -3deg;
+  }
+  50% {
+    rotate: 3deg;
+  }
+}
+.ojou-sway {
+  transform-origin: 50% 40%;
+  animation: ojou-sway 3.6s ease-in-out infinite;
+}
+@keyframes ojou-float {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  50% {
+    translate: 0 -8px;
+  }
+}
+.ojou-float {
+  animation: ojou-float 4.8s ease-in-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .ojou-sway,
+  .ojou-float {
+    animation: none;
+  }
+}
+
+/* ═══════════ 谒见魔王: the throne room ═══════════ */
+
+.throne-stage {
+  --throne-wall: color-mix(in srgb, var(--color-ink) 80%, #14030a);
+  --throne-velvet-lo: color-mix(in srgb, var(--color-accent) 52%, var(--color-ink));
+  --throne-velvet-hi: color-mix(in srgb, var(--color-accent) 62%, #ffe0e8);
+  --throne-gold-hi: color-mix(in srgb, var(--color-pop) 45%, #fff2cc);
+  --throne-gold-lo: color-mix(in srgb, var(--color-pop) 65%, var(--color-ink));
+  border-color: var(--color-ink);
+  background-color: var(--throne-wall);
+  background-image:
+    radial-gradient(52% 58% at 50% 34%, color-mix(in srgb, var(--color-accent) 46%, transparent), transparent 72%),
+    radial-gradient(140% 95% at 50% 38%, transparent 48%, rgb(12 0 5 / 0.6)),
+    repeating-linear-gradient(45deg, color-mix(in srgb, var(--color-pop) 14%, transparent) 0 1px, transparent 1px 24px),
+    repeating-linear-gradient(-45deg, color-mix(in srgb, var(--color-pop) 14%, transparent) 0 1px, transparent 1px 24px);
+}
+
+/* scalloped velvet swags with gold piping along the top */
+.throne-valance {
+  height: 50px;
+  background:
+    linear-gradient(var(--throne-velvet-lo), var(--color-accent)) 0 0 / 100% 14px no-repeat,
+    linear-gradient(var(--color-pop), var(--color-pop)) 0 14px / 100% 3px no-repeat,
+    linear-gradient(var(--color-ink), var(--color-ink)) 0 17px / 100% 2px no-repeat,
+    radial-gradient(
+        circle at 50% 0,
+        var(--color-accent) 0 25px,
+        var(--color-ink) 25px 27.5px,
+        var(--color-pop) 27.5px 31px,
+        var(--color-ink) 31px 33px,
+        transparent 33.5px
+      )
+      0 0 / 56px 50px repeat-x;
+  filter: drop-shadow(0 6px 5px rgb(10 0 4 / 0.45));
+}
+
+/* a thin gilt line just inside the card's edge */
+.throne-gilt {
+  border: 1.5px solid color-mix(in srgb, var(--color-pop) 55%, transparent);
+  border-radius: calc(var(--ui-r-lg) - 6px);
+}
+
+/* checkered marble floor, laid back in perspective */
+.throne-floor {
+  position: absolute;
+  inset: 0 -40%;
+  background:
+    linear-gradient(to bottom, var(--throne-wall), transparent 55%),
+    repeating-conic-gradient(
+        color-mix(in srgb, var(--color-ink) 62%, #0d0206) 0 25%,
+        color-mix(in srgb, var(--color-accent) 34%, var(--color-ink)) 0 50%
+      )
+      50% 0 / 56px 56px;
+  transform: perspective(320px) rotateX(55deg);
+  transform-origin: 50% 0;
+}
+
+/* a cone of soft light from above onto the throne */
+.throne-spot {
+  background: linear-gradient(to bottom, rgb(255 226 234 / 0.26), rgb(255 226 234 / 0.06) 70%, transparent);
+  clip-path: polygon(38% 0, 62% 0, 100% 100%, 0 100%);
+  mix-blend-mode: screen;
+  filter: blur(4px);
+}
+
+@keyframes throne-arrive {
+  0% {
+    opacity: 0;
+    translate: 0 28px;
+    filter: brightness(2.4) blur(3px);
+  }
+  55% {
+    opacity: 1;
+    translate: 0 -6px;
+    filter: brightness(1.25) blur(0);
+  }
+  100% {
+    opacity: 1;
+    translate: 0 0;
+    filter: none;
+  }
+}
+.throne-arrive {
+  animation: throne-arrive 0.85s var(--ease-snap) both;
+}
+
+@keyframes throne-talk {
+  to {
+    translate: 0 -3px;
+  }
+}
+.throne-talk {
+  animation: throne-talk 0.17s ease-in-out infinite alternate;
+}
+
+@keyframes throne-flicker {
+  0% {
+    scale: 1 1;
+    rotate: -3deg;
+  }
+  35% {
+    scale: 0.92 1.08;
+    rotate: 2deg;
+  }
+  70% {
+    scale: 1.05 0.94;
+    rotate: -1deg;
+  }
+  100% {
+    scale: 0.96 1.04;
+    rotate: 3deg;
+  }
+}
+.throne-flame {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: throne-flicker 1.4s ease-in-out infinite alternate;
+}
+@keyframes throne-glow {
+  to {
+    opacity: 0.65;
+  }
+}
+.throne-glow {
+  animation: throne-glow 1.9s ease-in-out infinite alternate;
+}
+
+@keyframes throne-stamp {
+  0% {
+    opacity: 0;
+    scale: 2.8;
+  }
+  55% {
+    opacity: 1;
+    scale: 0.88;
+  }
+  100% {
+    opacity: 1;
+    scale: 1;
+  }
+}
+.throne-stamp {
+  rotate: -14deg;
+  animation: throne-stamp 0.5s var(--ease-snap) both;
+  filter: drop-shadow(0 4px 0 rgb(10 0 4 / 0.45));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .throne-arrive,
+  .throne-talk,
+  .throne-flame,
+  .throne-glow,
+  .throne-stamp {
+    animation: none;
+  }
+}
+
+/* Playfair defaults to old-style figures ("06" reads as "o6"); keep digits lining everywhere. */
+:root[data-theme='ojou'] {
+  font-feature-settings: 'lnum' 1;
+}
+
+/* ═══════════ 魔王的歌单: the music player ═══════════ */
+/* in the components layer so Tailwind utilities on the same elements (max-sm:hidden …) still win */
+@layer components {
+  /* a wine-dark record: fine grooves, a lighter lead-in ring at the edge */
+  .ojou-disc {
+    background:
+      radial-gradient(circle, transparent 0 66%, rgb(255 230 238 / 0.1) 66.5% 67.5%, transparent 68% 93%, rgb(255 230 238 / 0.12) 93.5% 95%, transparent 95.5%),
+      repeating-radial-gradient(circle, rgb(255 230 238 / 0.06) 0 1px, transparent 1px 3px),
+      radial-gradient(circle, color-mix(in srgb, var(--color-ink) 78%, #12030a), color-mix(in srgb, var(--color-ink) 60%, #12030a));
+    box-shadow: 0 4px 0 color-mix(in srgb, var(--color-ink) 35%, transparent);
+  }
+  /* the light catching the vinyl stays put while the record turns under it */
+  .ojou-disc-shine {
+    background: conic-gradient(
+      from 20deg,
+      transparent 0 4%,
+      rgb(255 225 235 / 0.22) 9%,
+      transparent 15% 50%,
+      rgb(255 225 235 / 0.16) 58%,
+      transparent 65%
+    );
+    mask-image: radial-gradient(circle, transparent 0 31%, #000 32%);
+  }
+
+  @keyframes ojou-spin {
+    to {
+      rotate: 360deg;
+    }
+  }
+  .ojou-spin {
+    animation: ojou-spin 9s linear infinite paused;
+  }
+  .ojou-deck[data-on] .ojou-spin {
+    animation-play-state: running;
+  }
+
+  /* the tonearm rests beside the record and swings onto it while playing */
+  .ojou-arm {
+    transform-box: view-box;
+    transform-origin: 221px 20px;
+    rotate: -26deg;
+    transition: rotate 0.7s var(--ease-snap);
+  }
+  .ojou-deck[data-on] .ojou-arm {
+    rotate: 0deg;
+  }
+
+  /* three little level bars */
+  @keyframes ojou-eq {
+    0%,
+    100% {
+      scale: 1 0.3;
+    }
+    50% {
+      scale: 1 1;
+    }
+  }
+  .ojou-eq > i {
+    display: block;
+    width: 3px;
+    height: 100%;
+    border-radius: 2px;
+    background: currentColor;
+    transform-origin: 50% 100%;
+    scale: 1 0.35;
+  }
+  .ojou-eq[data-on] > i {
+    animation: ojou-eq 0.9s ease-in-out infinite;
+  }
+  .ojou-eq[data-on] > i:nth-child(2) {
+    animation-delay: -0.3s;
+    animation-duration: 0.7s;
+  }
+  .ojou-eq[data-on] > i:nth-child(3) {
+    animation-delay: -0.55s;
+    animation-duration: 1.05s;
+  }
+
+  /* lyric lines: the sung one turns ribbon red and swells (scale only, so nothing reflows) */
+  .ojou-lyric {
+    color: color-mix(in srgb, var(--color-mute) 80%, transparent);
+    transition:
+      color 0.3s,
+      scale 0.35s var(--ease-snap);
+  }
+  .ojou-lyric:hover {
+    color: var(--color-ink);
+  }
+  .ojou-lyric.is-on {
+    color: var(--color-accent);
+    scale: 1.08;
+  }
+
+  /* range sliders: ink outline, ribbon fill up to --p (0–1), a paper knob */
+  .ojou-range {
+    --p: 0;
+    --knob: 20px;
+    appearance: none;
+    display: block;
+    width: 100%;
+    height: 24px;
+    margin: 0;
+    background: transparent;
+    cursor: pointer;
+    touch-action: pan-y;
+  }
+  .ojou-range-sm {
+    --knob: 16px;
+  }
+  .ojou-range:disabled {
+    cursor: default;
+    opacity: 0.55;
+  }
+  .ojou-range:focus-visible {
+    outline: 2.5px solid var(--color-accent);
+    outline-offset: 2px;
+    border-radius: 999px;
+  }
+  .ojou-range::-webkit-slider-runnable-track {
+    box-sizing: border-box;
+    height: 12px;
+    border: 2px solid var(--color-ink);
+    border-radius: 999px;
+    background: linear-gradient(
+      90deg,
+      var(--color-accent) calc(var(--knob) / 2 + (100% - var(--knob)) * var(--p)),
+      var(--color-paper) 0
+    );
+  }
+  .ojou-range::-webkit-slider-thumb {
+    appearance: none;
+    box-sizing: border-box;
+    width: var(--knob);
+    height: var(--knob);
+    margin-top: calc((8px - var(--knob)) / 2);
+    border: 2px solid var(--color-ink);
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #fff, var(--color-accent-soft));
+    box-shadow: 0 2px 0 var(--color-ink);
+    transition: scale 0.15s;
+  }
+  .ojou-range:active::-webkit-slider-thumb {
+    scale: 1.15;
+  }
+  .ojou-range::-moz-range-track {
+    box-sizing: border-box;
+    height: 12px;
+    border: 2px solid var(--color-ink);
+    border-radius: 999px;
+    background: var(--color-paper);
+  }
+  .ojou-range::-moz-range-progress {
+    height: 8px;
+    border-radius: 999px;
+    background: var(--color-accent);
+  }
+  .ojou-range::-moz-range-thumb {
+    box-sizing: border-box;
+    width: var(--knob);
+    height: var(--knob);
+    border: 2px solid var(--color-ink);
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #fff, var(--color-accent-soft));
+    box-shadow: 0 2px 0 var(--color-ink);
+  }
+
+  /* the mini player slides up from the bottom */
+  @keyframes ojou-rise {
+    from {
+      opacity: 0;
+      translate: 0 24px;
+    }
+  }
+  .ojou-rise {
+    animation: ojou-rise 0.35s var(--ease-snap) both;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ojou-spin,
+    .ojou-eq[data-on] > i,
+    .ojou-rise {
+      animation: none;
+    }
+    .ojou-eq[data-on] > i {
+      scale: 1 0.7;
+    }
+  }
+}

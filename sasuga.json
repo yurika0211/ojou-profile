@@ -1,0 +1,12 @@
+{
+  "alias": "@",
+  "aliasRoot": "src",
+  "rsc": false,
+  "paths": {
+    "components": "src/components/ui",
+    "art": "src/components/art",
+    "lib": "src/lib",
+    "fx": "src/fx",
+    "css": "src/styles/sasuga.css"
+  }
+}
