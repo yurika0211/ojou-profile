@@ -45,9 +45,9 @@ export const fandoms: { label: string; strong?: boolean }[] = [
  *  `img` (optional): a picture for the medallion, e.g. put a file at public/img/oshi/nagi.jpg
  *  and add `img: '/img/oshi/nagi.jpg'`. Without it (or if the file is missing) the card shows `glyph`. */
 export const oshi: { id: string; glyph: string; name: string; brand: string; heart: boolean; rarity: 'SSR' | 'SR'; img?: string }[] = [
-  { id: 'nagi', glyph: '凪', name: '久川凪', brand: '灰灰 · 担当', heart: true, rarity: 'SSR' },
-  { id: 'hiro', glyph: '广', name: '筱泽广', brand: '学马', heart: true, rarity: 'SSR' },
-  { id: 'mano', glyph: '真乃', name: '羊 真乃', brand: '闪彩', heart: false, rarity: 'SR' },
+  { id: 'nagi', glyph: '凪', name: '久川凪', brand: '灰灰 · 担当', heart: true, rarity: 'SSR', img: '/img/oshi/nagi.png' },
+  { id: 'hiro', glyph: '广', name: '筱泽广', brand: '学马', heart: true, rarity: 'SSR', img: '/img/oshi/hiro.png' },
+  { id: 'mano', glyph: '真乃', name: '羊 真乃', brand: '闪彩', heart: false, rarity: 'SR', img: '/img/oshi/mano.png' },
 ]
 
 /** Playful self-assessed stats. Change freely. */
@@ -84,6 +84,22 @@ export type Song = { id: string; title: string; artist: string; src: string; lrc
 
 const publicSongs: Song[] = [
   // { id: 'song1', title: '歌名', artist: '歌手', src: '/music/free/song1.mp3', lrc: '/music/free/song1.lrc' },
+  {
+    id: '37-5c-fantasy',
+    title: '37.5℃のファンタジー',
+    artist: 'スリーズブーケ',
+    src: '/music/free/37-5c-fantasy.mp3',
+    lrc: '/music/free/37-5c-fantasy.lrc',
+    cover: '/music/free/37-5c-fantasy.jpg',
+  },
+  {
+    id: 'do-the-idol',
+    title: 'Do the IDOL!! ～断崖綿壁チュパカブラ～',
+    artist: '小岩井ことり、郁原ゆう、伊藤美来、斉藤佑圭、Machico',
+    src: '/music/free/do-the-idol.mp3',
+    lrc: '/music/free/do-the-idol.lrc',
+    cover: '/music/free/do-the-idol.jpg',
+  },
 ]
 
 // src/songs.local.ts is optional: when it is missing (e.g. on GitHub) this finds nothing
