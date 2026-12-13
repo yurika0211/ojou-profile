@@ -13,7 +13,7 @@
 
    Bump VERSION to throw away every cached file on the next visit. */
 
-const VERSION = 'v1'
+const VERSION = 'v2'
 const SCOPE = new URL(self.registration.scope).pathname // '/' or '/<repo>/'
 const NS = `ojou:${SCOPE}:`
 const PAGES = `${NS}pages-${VERSION}`
