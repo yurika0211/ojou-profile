@@ -7,6 +7,7 @@ import { Reveal } from '@/components/ui/reveal'
 import { cn, pub } from '@/lib/utils'
 import { Bow, SectionTitle } from '@/components/ojou/bits'
 import { lineAt, loadLyrics } from '@/components/ojou/lrc'
+import { LrcTimer } from '@/components/ojou/lrc-timer'
 import type { Lyrics } from '@/components/ojou/lrc'
 import { prefersReducedMotion } from '@/fx'
 import { profile, songs } from '@/data'
@@ -79,6 +80,10 @@ function Player({ list }: { list: Song[] }) {
   const [started, setStarted] = useState(false)
   const [miniClosed, setMiniClosed] = useState(false)
   const [durs, setDurs] = useState<Record<string, number | 'missing'>>({})
+  // dev only: the 打轴 tool (lrc-timer.tsx), and a reload of the lyrics after it saves
+  const [timing, setTiming] = useState(false)
+  const [lrcRev, setLrcRev] = useState(0)
+  const [lrcNote, setLrcNote] = useState<string | null>(null)
 
   /** Where to pick up once the saved song's length is known. */
   const resume = useRef<number | null>(saved.id === song.id && saved.t ? saved.t : null)
@@ -202,11 +207,17 @@ function Player({ list }: { list: Song[] }) {
     }
     const ctrl = new AbortController()
     setLyrics({ state: 'loading' })
-    loadLyrics(pub(song.lrc), ctrl.signal)
+    loadLyrics(pub(song.lrc) + (lrcRev ? `?v=${lrcRev}` : ''), ctrl.signal)
       .then((data) => setLyrics(data ? { state: 'ok', data } : { state: 'missing' }))
       .catch(() => !ctrl.signal.aborted && setLyrics({ state: 'missing' }))
     return () => ctrl.abort()
-  }, [song.lrc])
+  }, [song.lrc, lrcRev])
+
+  // another song: leave the 打轴 tool
+  useEffect(() => {
+    setTiming(false)
+    setLrcNote(null)
+  }, [idx])
 
   // on screen? (loads metadata only once someone scrolls here; drives the mini player)
   useEffect(() => {
@@ -317,7 +328,7 @@ function Player({ list }: { list: Song[] }) {
         ref={audio}
         src={pub(song.src)}
         preload={seen || started ? 'metadata' : 'none'}
-        loop={mode === 'one'}
+        loop={mode === 'one' && !timing}
         onPlay={() => {
           setPlaying(true)
           setStarted(true)
@@ -351,7 +362,8 @@ function Player({ list }: { list: Song[] }) {
           save()
           position()
         }}
-        onEnded={() => mode === 'all' && go(idx + 1, true)}
+        // while timing lyrics, stay on this song
+        onEnded={() => mode === 'all' && !timing && go(idx + 1, true)}
         onError={() => {
           setBroken(true)
           setPlaying(false)
@@ -472,14 +484,57 @@ function Player({ list }: { list: Song[] }) {
                 <span aria-hidden="true" className="ojou-script absolute top-2 left-3 z-10 text-[11px] tracking-[0.2em] text-accent/70 uppercase">
                   lyrics
                 </span>
-                <LyricsPanel
-                  key={song.id}
-                  lyrics={lyrics}
-                  active={active}
-                  file={song.lrc}
-                  onSeek={seekLine}
-                />
+                {import.meta.env.DEV && timing && lyrics.state === 'ok' && song.lrc ? (
+                  <LrcTimer
+                    song={{ title: song.title, artist: song.artist, lrc: song.lrc }}
+                    data={lyrics.data}
+                    time={shown}
+                    playing={playing}
+                    now={() => audio.current?.currentTime ?? 0}
+                    seek={seek}
+                    play={start}
+                    toggle={toggle}
+                    onClose={() => setTiming(false)}
+                    onSaved={(note) => {
+                      setTiming(false)
+                      setLrcNote(note)
+                      setLrcRev((r) => r + 1)
+                    }}
+                  />
+                ) : (
+                  <LyricsPanel
+                    key={song.id}
+                    lyrics={lyrics}
+                    active={active}
+                    file={song.lrc}
+                    onSeek={seekLine}
+                  />
+                )}
               </div>
+
+              {import.meta.env.DEV && !timing && lyrics.state === 'ok' && (
+                <div className="-mt-2 grid gap-1 text-[12px] text-mute">
+                  <p className="m-0 flex flex-wrap items-center gap-x-2">
+                    <span>{lyrics.data.synced ? '歌词已经带时间。' : '这首的歌词没有时间，不会滚动。'}</span>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setLrcNote(null)
+                        setTiming(true)
+                      }}
+                      className="cursor-pointer border-0 bg-transparent p-0 text-accent underline underline-offset-2 focus-visible:ui-focus"
+                    >
+                      {lyrics.data.synced ? '重新打轴' : '打轴，做成会滚动的 lrc'}
+                    </button>
+                    <span>（只在本机开发时显示）</span>
+                  </p>
+                  {lrcNote && (
+                    <p role="status" className="m-0 text-accent">
+                      {lrcNote}
+                    </p>
+                  )}
+                </div>
+              )}
 
               <ol aria-label="歌曲列表" className="m-0 grid list-none gap-1 p-0">
                 {list.map((s, i) => {

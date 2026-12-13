@@ -65,6 +65,7 @@ export function parseLyrics(raw: string): Lyrics {
       .replace(/(\*\*|__)(.+?)\1/g, '$2')
       .trim()
     if (/^([-*_]\s*){3,}$/.test(text)) continue // a Markdown rule
+    if (TAG.test(text)) continue // [ti:…] [ar:…] and the like
     if (!fenced) lines.push(text)
   }
   while (lines.length && !lines[0]) lines.shift()

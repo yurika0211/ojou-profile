@@ -8,3 +8,4 @@ dist/
 public/music/*
 !public/music/free/
 src/songs.local.ts
+*.bak
